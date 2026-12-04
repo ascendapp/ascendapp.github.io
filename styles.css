@@ -4,7 +4,13 @@
 @font-face{font-family:DM Mono;font-weight:400;font-display:swap;src:url(fonts/DMMono_400Regular.ttf)}
 @font-face{font-family:DM Mono;font-weight:500;font-display:swap;src:url(fonts/DMMono_500Medium.ttf)}
 :root{--bg:#F6F4F0;--card:#fff;--raised:#EFECE6;--line:rgba(27,25,22,.09);--text:#1B1916;--sec:#57524A;--muted:#6F6960;--accent:#C8801F;--ink:#9A5A0E;--soft:rgba(200,128,31,.14);--ease:cubic-bezier(.22,1,.36,1)}
-@media all{:root{--bg:#131211;--card:#1B1A18;--raised:#252320;--line:rgba(238,234,227,.09);--text:#EEEAE3;--sec:#ABA59C;--muted:#918B82;--accent:#E9A852;--ink:#E9A852;--soft:rgba(233,168,82,.14)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131211;--card:#1B1A18;--raised:#252320;--line:rgba(238,234,227,.09);--text:#EEEAE3;--sec:#ABA59C;--muted:#918B82;--accent:#E9A852;--ink:#E9A852;--soft:rgba(233,168,82,.14);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#131211;--card:#1B1A18;--raised:#252320;--line:rgba(238,234,227,.09);--text:#EEEAE3;--sec:#ABA59C;--muted:#918B82;--accent:#E9A852;--ink:#E9A852;--soft:rgba(233,168,82,.14);color-scheme:dark}
+.theme{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--sec);cursor:pointer;transition:color .15s var(--ease),border-color .15s var(--ease)}
+.theme:hover{color:var(--text);border-color:var(--text)}.theme svg{width:18px;height:18px}.theme .sun{display:none}
+:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}
+.tools{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 *{box-sizing:border-box}html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--text);font:17px/1.6 'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 a{color:var(--ink);text-underline-offset:3px;transition:color .15s var(--ease)}a:hover{color:var(--text)}
