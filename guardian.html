@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Parent or guardian consent — ASCEND</title>
+<meta name="description" content="Parent or guardian consent for ASCEND." />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#F6F4F0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)" />
+<script>try{var t=localStorage.getItem('ascend.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="icon.png" />
+<link rel="stylesheet" href="styles.css" />
+<meta name="robots" content="noindex" />
+<meta name="referrer" content="no-referrer" />
+</head>
+<body>
+<header><a class="brand" href="index.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256"><path d="M128 36 L216 220 L180 220 L128 110 L76 220 L40 220 Z" fill="currentColor"/><path d="M124 150 L146.9 150 L162.1 182 L124 182 Z" fill="var(--accent)"/></svg><span>ASCEND</span></a>
+<div class="tools"><nav><a href="index.html">Home</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a></nav><button class="theme" type="button" aria-label="Switch light or dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></header>
+<script>(function(){var b=document.querySelector('.theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement,cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('ascend.theme',n)}catch(e){}})})()</script>
+<main class="doc"><section data-state="ready">
+<h1>A teen asked for your consent</h1>
+<p class="lead">Someone aged 13–17 gave your email address as their parent or guardian while creating an ASCEND account. They can’t use the app until you decide.</p>
+<h2>What ASCEND is</h2>
+<p>A wellness app for building habits, following a beginner-safe weekly workout routine, keeping a sleep diary, and reading short guides on fitness, sleep and personal care. It is not a medical service.</p>
+<h2>What changes for under-18s</h2>
+<ul>
+<li>No calorie counting, weight-loss goals or body comparisons.</li>
+<li>The AI Coach uses stricter safety rules and points to a trusted adult or professional for anything serious.</li>
+<li>Friends and sharing are turned off, and their Ranked position is private: never shown on public leaderboards.</li>
+<li>No ads, and data is never sold.</li>
+</ul>
+<h2>What data is kept</h2>
+<p>Email, age range, first name if given, and what they log: habits, workouts, sleep, goals. They can export or delete it any time. Full details are in the <a href="privacy.html">privacy policy</a>.</p>
+<form id="f" class="form" novalidate style="max-width:560px">
+<label class="check"><input id="decl" type="checkbox" /> I am this teen’s parent or legal guardian, and I am 18 or older.</label>
+<p class="small muted" id="err" role="alert"></p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button class="btn" id="yes" type="button">I give consent</button>
+<button class="btn ghost" id="no" type="button">Decline</button>
+</div>
+</form>
+<p class="small muted" style="margin-top:24px">You can withdraw consent later by emailing becomemore.ascend@gmail.com. The account is then locked and can be deleted.</p>
+</section>
+<section data-state="approved" hidden>
+<h1>Thank you</h1>
+<p class="lead" id="who">Consent recorded. They can now use ASCEND.</p>
+<p>They may need to reopen the app or pull down to refresh. To withdraw consent later, email becomemore.ascend@gmail.com.</p>
+</section>
+<section data-state="declined" hidden>
+<h1>Consent declined</h1>
+<p class="lead">The account stays locked. Nothing else is needed from you.</p>
+</section>
+<section data-state="none" hidden>
+<h1>Nothing to approve</h1>
+<p class="lead">There’s no open request for your email address. It may already have been answered, or the teen sent a new request to a different address.</p>
+</section>
+<section data-state="expired" hidden>
+<h1>This link has expired</h1>
+<p class="lead">Links work once and expire after 24 hours. Ask the teen to send a new request from the app.</p>
+</section>
+<section data-state="missing" hidden>
+<h1>Link incomplete</h1>
+<p class="lead">Open the latest email from ASCEND and tap the button there.</p>
+</section>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var token = q.get('token_hash') || '';
+  var type = q.get('type') === 'email_change' ? 'email_change' : 'email';
+  window.__gtype = q.get('type') === 'invite' ? 'invite' : 'magiclink';
+  // Keep the single-use token out of the address bar, history and screenshots.
+  if (token) history.replaceState(null, '', location.pathname);
+  window.__ascend = { token: token, type: type, fn: 'https://riwuaiapeqeihyflwcay.supabase.co/functions/v1/auth-link' };
+  window.__show = function (id) {
+    document.querySelectorAll('[data-state]').forEach(function (el) { el.hidden = el.getAttribute('data-state') !== id; });
+    var h = document.querySelector('[data-state="' + id + '"] h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+  };
+  window.__post = function (payload) {
+    return fetch(window.__ascend.fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+      .catch(function () { return { ok: false, error: 'network' }; });
+  };
+  if (!token) window.__show('missing');
+})();
+</script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var type = (window.__gtype = window.__gtype || (q.get('type') === 'invite' ? 'invite' : 'magiclink'));
+  var err = document.getElementById('err'), decl = document.getElementById('decl');
+  function decide(choice, btn) {
+    err.textContent = '';
+    if (choice === 'approve' && !decl.checked) { err.textContent = 'Please confirm you are their parent or legal guardian.'; return decl.focus(); }
+    btn.disabled = true;
+    fetch('https://riwuaiapeqeihyflwcay.supabase.co/functions/v1/guardian', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'decide', token_hash: __ascend.token, type: type, decision: choice, declaration: decl.checked }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) {
+        if (j.ok) {
+          if (j.decision === 'approved') {
+            var t = (j.teens || [])[0];
+            if (t) document.getElementById('who').textContent = 'Consent recorded for ' + t.name + (t.age ? ' (' + t.age + ')' : '') + '. They can now use ASCEND.';
+            return __show('approved');
+          }
+          return __show('declined');
+        }
+        if (j.error === 'no_pending_request') return __show('none');
+        if (j.error === 'invalid_or_expired' || j.error === 'invalid_link') return __show('expired');
+        btn.disabled = false; err.textContent = 'Something went wrong. Check your connection and try again.';
+      })
+      .catch(function () { btn.disabled = false; err.textContent = 'Couldn’t connect. Check your internet and try again.'; });
+  }
+  document.getElementById('yes').addEventListener('click', function () { decide('approve', this); });
+  document.getElementById('no').addEventListener('click', function () { decide('decline', this); });
+})();
+</script></main>
+<footer><p>ASCEND is a general wellness app and does not provide medical advice</p><p><a href="disclaimer.html">Wellness disclaimer</a><a href="consent.html">Consent policy</a><a href="mailto:becomemore.ascend@gmail.com">Contact</a></p></footer>
+</body>
+</html>
