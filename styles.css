@@ -3,9 +3,9 @@
 @font-face{font-family:Instrument Sans;font-weight:600;font-display:swap;src:url(fonts/InstrumentSans_600SemiBold.ttf)}
 @font-face{font-family:DM Mono;font-weight:400;font-display:swap;src:url(fonts/DMMono_400Regular.ttf)}
 @font-face{font-family:DM Mono;font-weight:500;font-display:swap;src:url(fonts/DMMono_500Medium.ttf)}
-:root{--bg:#F6F4F0;--card:#fff;--raised:#EFECE6;--line:rgba(27,25,22,.09);--text:#1B1916;--sec:#57524A;--muted:#6F6960;--accent:#C8801F;--ink:#9A5A0E;--soft:rgba(200,128,31,.14);--ease:cubic-bezier(.22,1,.36,1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131211;--card:#1B1A18;--raised:#252320;--line:rgba(238,234,227,.09);--text:#EEEAE3;--sec:#ABA59C;--muted:#918B82;--accent:#E9A852;--ink:#E9A852;--soft:rgba(233,168,82,.14);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#131211;--card:#1B1A18;--raised:#252320;--line:rgba(238,234,227,.09);--text:#EEEAE3;--sec:#ABA59C;--muted:#918B82;--accent:#E9A852;--ink:#E9A852;--soft:rgba(233,168,82,.14);color-scheme:dark}
+:root{--bg:#F5F5FA;--card:#fff;--raised:#EAEAF2;--line:rgba(18,18,26,.09);--text:#12121A;--sec:#4B4C61;--muted:#63647A;--accent:#5B46E5;--ink:#4A36D4;--soft:rgba(91,70,229,.12);--ease:cubic-bezier(.22,1,.36,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A0A0F;--card:#111118;--raised:#1A1A24;--line:rgba(226,228,255,.08);--text:#ECECF4;--sec:#A6A7BA;--muted:#8B8CA2;--accent:#8B7BFF;--ink:#A99FFF;--soft:rgba(139,123,255,.14);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0A0A0F;--card:#111118;--raised:#1A1A24;--line:rgba(226,228,255,.08);--text:#ECECF4;--sec:#A6A7BA;--muted:#8B8CA2;--accent:#8B7BFF;--ink:#A99FFF;--soft:rgba(139,123,255,.14);color-scheme:dark}
 .theme{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--sec);cursor:pointer;transition:color .15s var(--ease),border-color .15s var(--ease)}
 .theme:hover{color:var(--text);border-color:var(--text)}.theme svg{width:18px;height:18px}.theme .sun{display:none}
 :root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
@@ -33,6 +33,7 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 
 .cta{margin:32px 0 0}.btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:10px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;transition:opacity .15s var(--ease)}.btn:hover{opacity:.88;color:var(--bg)}.doc .cta{margin:24px 0 12px}
 ol li{margin:8px 0}
+.form{display:grid;gap:8px;max-width:380px;margin-top:24px}.form label{font-size:14px;color:var(--sec);margin-top:8px}.form input[type=password],.form input[type=text]{height:48px;border-radius:10px;border:1px solid var(--line);background:var(--raised);color:var(--text);padding:0 14px;font:16px 'Instrument Sans',system-ui,sans-serif}.form input:focus{outline:2px solid var(--accent);outline-offset:1px}.form .check{display:flex;gap:8px;align-items:center;margin-top:4px}.form .btn{margin-top:16px;border:0;cursor:pointer;font:600 16px 'Instrument Sans',system-ui,sans-serif;justify-content:center}button.btn{border:0;cursor:pointer;font:600 16px 'Instrument Sans',system-ui,sans-serif}.btn[disabled]{opacity:.6;cursor:default}[hidden]{display:none!important}#err{min-height:1.4em;color:var(--ink)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .status{font-family:'DM Mono',ui-monospace,monospace;font-size:13px;color:var(--muted);margin-top:32px}
 .preview{display:grid;gap:12px;animation:rise .5s var(--ease) both}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
