@@ -3,9 +3,9 @@
 @font-face{font-family:Instrument Sans;font-weight:600;font-display:swap;src:url(fonts/InstrumentSans_600SemiBold.ttf)}
 @font-face{font-family:DM Mono;font-weight:400;font-display:swap;src:url(fonts/DMMono_400Regular.ttf)}
 @font-face{font-family:DM Mono;font-weight:500;font-display:swap;src:url(fonts/DMMono_500Medium.ttf)}
-:root{--bg:#F5F5FA;--card:#fff;--raised:#EAEAF2;--line:rgba(18,18,26,.09);--text:#12121A;--sec:#4B4C61;--muted:#63647A;--accent:#5B46E5;--ink:#4A36D4;--soft:rgba(91,70,229,.12);--ease:cubic-bezier(.22,1,.36,1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A0A0F;--card:#111118;--raised:#1A1A24;--line:rgba(226,228,255,.08);--text:#ECECF4;--sec:#A6A7BA;--muted:#8B8CA2;--accent:#8B7BFF;--ink:#A99FFF;--soft:rgba(139,123,255,.14);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0A0A0F;--card:#111118;--raised:#1A1A24;--line:rgba(226,228,255,.08);--text:#ECECF4;--sec:#A6A7BA;--muted:#8B8CA2;--accent:#8B7BFF;--ink:#A99FFF;--soft:rgba(139,123,255,.14);color-scheme:dark}
+:root{--bg:#FFFFFF;--card:#fff;--raised:#F0F0F0;--line:rgba(0,0,0,.12);--text:#0A0A0A;--sec:#484848;--muted:#636363;--accent:#0A0A0A;--ink:#0A0A0A;--soft:rgba(0,0,0,.08);--ease:cubic-bezier(.22,1,.36,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000000;--card:#0E0E0E;--raised:#1C1C1C;--line:rgba(255,255,255,.10);--text:#F5F5F5;--sec:#ABABAB;--muted:#8E8E8E;--accent:#FFFFFF;--ink:#FFFFFF;--soft:rgba(255,255,255,.13);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000000;--card:#0E0E0E;--raised:#1C1C1C;--line:rgba(255,255,255,.10);--text:#F5F5F5;--sec:#ABABAB;--muted:#8E8E8E;--accent:#FFFFFF;--ink:#FFFFFF;--soft:rgba(255,255,255,.13);color-scheme:dark}
 .theme{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--sec);cursor:pointer;transition:color .15s var(--ease),border-color .15s var(--ease)}
 .theme:hover{color:var(--text);border-color:var(--text)}.theme svg{width:18px;height:18px}.theme .sun{display:none}
 :root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
