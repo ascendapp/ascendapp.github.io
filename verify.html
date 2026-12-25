@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RO8MzxBL4C84osgP65LrI13BoZAPacq+BK3ujBS/nDU=' 'sha256-gBYcvvE0r42tRqqj0mpcB0DHZAhWJkTE4aa3ouhuxBM=' 'sha256-69VG3EIMhnYw9xzGw3PimJJEYdzSvYLgd4eeBsya3MU=' 'sha256-aXdByFsNG1FuPSPD8FMe2genRNPqJ8U33zjk+0CEnFs=' 'sha256-BMUTDtaeVp3n2/w0TtB8bFZn05jESWzSOGrgS9VkYtI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://riwuaiapeqeihyflwcay.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Confirm your email — ASCEND</title>
 <meta name="description" content="Confirm your ASCEND account email." />
@@ -13,6 +14,7 @@
 <link rel="stylesheet" href="styles.css" />
 <meta name="robots" content="noindex" />
 <meta name="referrer" content="no-referrer" />
+<script>if(top!==self){document.documentElement.hidden=true;try{top.location=location.href}catch(e){}}</script>
 </head>
 <body>
 <header><a class="brand" href="index.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256"><path d="M128 36 L216 220 L180 220 L128 110 L76 220 L40 220 Z" fill="currentColor"/><path d="M124 150 L146.9 150 L162.1 182 L124 182 Z" fill="#8C8C8C"/></svg><span>ASCEND</span></a>
@@ -66,7 +68,7 @@ document.getElementById('go').addEventListener('click', function () {
   var b = this; b.disabled = true; b.textContent = 'Confirming…';
   __post({ action: 'confirm', token_hash: __ascend.token, type: __ascend.type }).then(function (r) {
     if (r.ok) return __show('done');
-    if (r.error === 'network') { b.disabled = false; b.textContent = 'Confirm my email'; document.getElementById('err').textContent = 'Couldn’t connect. Check your internet and try again.'; return; }
+    if (r.error === 'network' || r.error === 'too_many_requests') { b.disabled = false; b.textContent = 'Confirm my email'; document.getElementById('err').textContent = r.error === 'network' ? 'Couldn’t connect. Check your internet and try again.' : 'Too many tries. Wait ten minutes and try again.'; return; }
     __show('expired');
   });
 });
