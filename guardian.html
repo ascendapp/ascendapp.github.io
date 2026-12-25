@@ -33,7 +33,15 @@
 </ul>
 <h2>What data is kept</h2>
 <p>Email, age range, first name if given, and what they log: habits, workouts, sleep, goals. They can export or delete it any time. Full details are in the <a href="privacy.html">privacy policy</a>.</p>
+<p class="cta"><button class="btn" id="open" type="button">See who asked</button></p>
+<p class="small muted" id="openerr" role="alert"></p>
+<p class="small muted" style="margin-top:24px">You can withdraw consent later by emailing becomemore.ascend@gmail.com. The account is then locked and can be deleted.</p>
+</section>
+<section data-state="choose" hidden>
+<h1 id="asks">This teen is asking</h1>
+<p class="lead">Anyone can type an email address, so please check this really is your child before you decide.</p>
 <form id="f" class="form" novalidate style="max-width:560px">
+<fieldset id="teens" style="border:0;padding:0;margin:0 0 16px"><legend class="small muted" id="legend">Account</legend></fieldset>
 <label class="check"><input id="decl" type="checkbox" /> I am this teen’s parent or legal guardian, and I am 18 or older.</label>
 <p class="small muted" id="err" role="alert"></p>
 <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -41,16 +49,18 @@
 <button class="btn ghost" id="no" type="button">Decline</button>
 </div>
 </form>
-<p class="small muted" style="margin-top:24px">You can withdraw consent later by emailing becomemore.ascend@gmail.com. The account is then locked and can be deleted.</p>
+<p class="small muted" style="margin-top:24px">Don’t recognise this account? Choose Decline. It stays locked.</p>
 </section>
 <section data-state="approved" hidden>
 <h1>Thank you</h1>
 <p class="lead" id="who">Consent recorded. They can now use ASCEND.</p>
 <p>They may need to reopen the app or pull down to refresh. To withdraw consent later, email becomemore.ascend@gmail.com.</p>
+<p class="more" hidden><button class="btn ghost" type="button">Answer the other request</button></p>
 </section>
 <section data-state="declined" hidden>
 <h1>Consent declined</h1>
 <p class="lead">The account stays locked. Nothing else is needed from you.</p>
+<p class="more" hidden><button class="btn ghost" type="button">Answer the other request</button></p>
 </section>
 <section data-state="none" hidden>
 <h1>Nothing to approve</h1>
@@ -80,7 +90,7 @@
   };
   window.__post = function (payload) {
     return fetch(window.__ascend.fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error, ticket: j.ticket }; }); })
       .catch(function () { return { ok: false, error: 'network' }; });
   };
   if (!token) window.__show('missing');
@@ -88,32 +98,60 @@
 </script>
 <script>
 (function () {
-  var q = new URLSearchParams(location.search);
-  var type = (window.__gtype = window.__gtype || (q.get('type') === 'invite' ? 'invite' : 'magiclink'));
-  var err = document.getElementById('err'), decl = document.getElementById('decl');
+  var err = document.getElementById('err'), decl = document.getElementById('decl'), box = document.getElementById('teens');
+  var ticket = null, teens = [];
+  function call(payload) {
+    return fetch('https://riwuaiapeqeihyflwcay.supabase.co/functions/v1/guardian', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .catch(function () { return { error: 'network' }; });
+  }
+  function failed(j, el, btn) {
+    if (j.error === 'no_pending_request') return __show('none');
+    if (j.error === 'invalid_or_expired' || j.error === 'invalid_link') return __show('expired');
+    btn.disabled = false;
+    el.textContent = j.error === 'network' ? 'Couldn’t connect. Check your internet and try again.' : 'Something went wrong. Try again in a moment.';
+  }
+  function line(t) { return [t.name, t.email, t.age ? 'aged ' + t.age : null].filter(Boolean).join(' · ') || 'A teen'; }
+  function list() {
+    Array.prototype.slice.call(box.querySelectorAll('label')).forEach(function (l) { l.remove(); });
+    teens.forEach(function (t, n) {
+      var l = document.createElement('label'), r = document.createElement('input');
+      l.className = 'check'; r.type = 'radio'; r.name = 'teen'; r.value = t.id; r.checked = teens.length === 1 && n === 0;
+      l.appendChild(r); l.appendChild(document.createTextNode(' ' + line(t))); box.appendChild(l);
+    });
+    document.getElementById('asks').textContent = teens.length > 1 ? 'More than one account is asking' : 'This account is asking';
+    document.getElementById('legend').textContent = teens.length > 1 ? 'Choose one. Each is answered separately.' : 'Account';
+    decl.checked = false; err.textContent = '';
+    ['yes', 'no'].forEach(function (id) { document.getElementById(id).disabled = false; });
+    __show('choose');
+  }
+  document.getElementById('open').addEventListener('click', function () {
+    var btn = this, el = document.getElementById('openerr');
+    btn.disabled = true; el.textContent = '';
+    call({ action: 'open', token_hash: __ascend.token, type: window.__gtype }).then(function (j) {
+      if (!j.ok) return failed(j, el, btn);
+      ticket = j.ticket; teens = j.teens || []; list();
+    });
+  });
   function decide(choice, btn) {
+    var picked = box.querySelector('input:checked');
     err.textContent = '';
+    if (!picked) { err.textContent = 'Choose which account you are answering for.'; return; }
     if (choice === 'approve' && !decl.checked) { err.textContent = 'Please confirm you are their parent or legal guardian.'; return decl.focus(); }
     btn.disabled = true;
-    fetch('https://riwuaiapeqeihyflwcay.supabase.co/functions/v1/guardian', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'decide', token_hash: __ascend.token, type: type, decision: choice, declaration: decl.checked }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (j) {
-        if (j.ok) {
-          if (j.decision === 'approved') {
-            var t = (j.teens || [])[0];
-            if (t) document.getElementById('who').textContent = 'Consent recorded for ' + t.name + (t.age ? ' (' + t.age + ')' : '') + '. They can now use ASCEND.';
-            return __show('approved');
-          }
-          return __show('declined');
-        }
-        if (j.error === 'no_pending_request') return __show('none');
-        if (j.error === 'invalid_or_expired' || j.error === 'invalid_link') return __show('expired');
-        btn.disabled = false; err.textContent = 'Something went wrong. Check your connection and try again.';
-      })
-      .catch(function () { btn.disabled = false; err.textContent = 'Couldn’t connect. Check your internet and try again.'; });
+    var who = teens.filter(function (t) { return t.id === picked.value; })[0];
+    call({ action: 'decide', ticket: ticket, request_id: picked.value, decision: choice, declaration: decl.checked }).then(function (j) {
+      if (!j.ok) return failed(j, err, btn);
+      teens = j.teens || [];
+      Array.prototype.forEach.call(document.querySelectorAll('.more'), function (m) { m.hidden = !teens.length; });
+      if (j.decision !== 'approved') return __show('declined');
+      document.getElementById('who').textContent = 'Consent recorded for ' + (who ? line(who) : 'your teen') + '. They can now use ASCEND.';
+      __show('approved');
+    });
   }
   document.getElementById('yes').addEventListener('click', function () { decide('approve', this); });
   document.getElementById('no').addEventListener('click', function () { decide('decline', this); });
+  Array.prototype.forEach.call(document.querySelectorAll('.more button'), function (b) { b.addEventListener('click', list); });
 })();
 </script></main>
 <footer><p>ASCEND is a general wellness app and does not provide medical advice</p><p><a href="disclaimer.html">Wellness disclaimer</a><a href="consent.html">Consent policy</a><a href="mailto:becomemore.ascend@gmail.com">Contact</a></p></footer>

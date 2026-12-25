@@ -55,7 +55,7 @@
   };
   window.__post = function (payload) {
     return fetch(window.__ascend.fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error, ticket: j.ticket }; }); })
       .catch(function () { return { ok: false, error: 'network' }; });
   };
   if (!token) window.__show('missing');
